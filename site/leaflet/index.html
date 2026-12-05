@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Your peer support call after hospital</title>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("../../public/assets/dm-sans.ttf") format("truetype");
+      font-weight: 100 1000;
+    }
+    @page { size: A4 portrait; margin: 9mm 11mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 17pt/1.23 "DM Sans", Arial, sans-serif;
+      color: #172e39;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    header { display: grid; grid-template-columns: 1fr auto; align-items: start; margin-bottom: 4mm; }
+    .edition { margin: 0 0 1mm; color: #176257; font-size: 13.5pt; font-weight: 700; }
+    h1 { margin: 0; font-size: 31pt; line-height: 1.04; letter-spacing: -0.7pt; }
+    .subtitle { margin: 1.3mm 0 0; font-size: 17pt; }
+    .identity { display: flex; align-items: center; gap: 3mm; padding-top: 1mm; }
+    .workforce { width: 17mm; }
+    .trust { display: flex; padding: 1.4mm; background: #005eb8; }
+    .trust img { width: 23mm; height: auto; }
+    .frame {
+      display: grid;
+      grid-template-columns: 33mm 1fr;
+      border: 0.35mm solid #b8c9c8;
+      border-radius: 3mm;
+      margin-bottom: 3mm;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .picture { display: flex; align-items: center; justify-content: center; }
+    .picture img { display: block; max-width: 25mm; max-height: 27mm; object-fit: contain; }
+    .ward { background: #e5f1f6; }
+    .phone { background: #e7f2ed; }
+    .talk { background: #fcf0df; }
+    .notes { background: #efedf7; }
+    .next { background: #e9f0e4; }
+    .caption { align-self: center; padding: 3.2mm 3mm 3.6mm 4mm; }
+    h2 {
+      display: flex; gap: 2.1mm; align-items: center;
+      font-size: 18pt; line-height: 1.15; margin: 0 0 1.3mm;
+    }
+    .step {
+      display: inline-grid; place-items: center; width: 7.5mm; height: 7.5mm;
+      background: #175752; color: white; border-radius: 50%; font-size: 13.5pt;
+    }
+    p { margin: 0; }
+    .caption p + p { margin-top: 0.6mm; }
+    footer { border-top: 0.7mm solid #175752; padding-top: 2.2mm; }
+    footer p { font-size: 17pt; line-height: 1.28; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="edition">Easy Read</p>
+      <h1>Your peer support call</h1>
+      <p class="subtitle">After you leave hospital</p>
+    </div>
+    <div class="identity">
+      <img class="workforce" src="../../public/assets/Lived_Experience_Logo.png" alt="CNWL Peer and Lived Experience Workforce">
+      <div class="trust"><img src="../../public/assets/CNWL_Logo.png" alt="Central and North West London NHS Foundation Trust"></div>
+    </div>
+  </header>
+  <main>
+    <section class="frame">
+      <div class="picture ward"><img src="hospital.png" alt=""></div>
+      <div class="caption">
+        <h2><span class="step">1</span>Ask the ward for a call</h2>
+        <p>You can say no or change your mind. Your usual care stays the same.</p>
+        <p>If you care for someone leaving hospital, you can ask for your own call.</p>
+      </div>
+    </section>
+    <section class="frame">
+      <div class="picture phone"><img src="phone.png" alt=""></div>
+      <div class="caption">
+        <h2><span class="step">2</span>A peer worker phones you</h2>
+        <p>They have their own experience of mental health difficulties. They are trained to support you.</p>
+      </div>
+    </section>
+    <section class="frame">
+      <div class="picture talk"><img src="conversation.png" alt=""></div>
+      <div class="caption">
+        <h2><span class="step">3</span>Talk about life after hospital</h2>
+        <p>You can talk about what feels hard and what you hope for. You can skip any question or stop the call.</p>
+      </div>
+    </section>
+    <section class="frame">
+      <div class="picture notes"><img src="notes.png" alt=""></div>
+      <div class="caption">
+        <h2><span class="step">4</span>What the caller writes down</h2>
+        <p>They explain their notes and who can see them. You choose if the team can use your feedback without your name.</p>
+        <p>If they are worried about your safety, they may need to get help.</p>
+      </div>
+    </section>
+    <section class="frame">
+      <div class="picture next"><img src="community.png" alt=""></div>
+      <div class="caption">
+        <h2><span class="step">5</span>Choose your next step</h2>
+        <p>You can look for a local group together or ask for help contacting a service. You decide if you want another call.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>For urgent help, follow your care plan.</p>
+    <p>If you are in immediate danger, <strong>call 999.</strong></p>
+  </footer>
+</body>
+</html>

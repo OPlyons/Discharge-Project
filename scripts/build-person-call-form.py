@@ -187,7 +187,7 @@ para('Area: [optional]   |   Team: [optional]',size=12,after=6)
 meta=doc.add_table(rows=2,cols=3)
 meta.autofit=False
 for col,w in zip(meta.columns,[62,72,46]):col.width=Mm(w)
-for i,(label,tag) in enumerate([('Record reference','record_reference'),('Caller','caller'),('Call date and time','call_date')]):
+for i,(label,tag) in enumerate([('NHS number','record_reference'),('Caller','caller'),('Call date and time','call_date')]):
     p=meta.cell(0,i).paragraphs[0];p.paragraph_format.space_after=Pt(3);p.paragraph_format.keep_with_next=True
     p.add_run(label).font.size=Pt(13)
     cell_box(meta.cell(1,i),tag,label,28)

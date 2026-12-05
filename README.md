@@ -18,6 +18,8 @@ Sentry receives only sanitised technical errors. Search text, form information, 
 
 ## Workbook forms
 
+The staff guide offers two separate PDFs to print or share. The general Easy Read leaflet is a one-page A4 storyboard. The Northwick Park Hospital poster and leaflet is a separate two-page Harrow pilot resource. To revise the general leaflet, edit `site/leaflet/index.html` and run `node scripts/build-call-leaflet.mjs` with the project's Playwright Chromium installed. Check the printed page before updating its checksum.
+
 Staff download one `Discharge_and_Transition_Form.docx` covering the offer, handover, person call and carer call. The website keeps a separate guide for each stage. Use a separate copy for each person or carer and complete the relevant call section. The form uses large headings, a pale page background and white answer boxes. Multiline Word controls sit in rows with minimum heights and may continue across pages, so longer notes are not clipped. Feedback and recording stay together, with one shared crisis appendix. Earlier asset URLs and customised templates remain available for existing links and cached pages.
 
 Frutiger is specified in the editable documents. The supplied font files permit preview/print embedding only; they are not embedded in the editable forms or distributed by the website. Install the licensed Frutiger Light and Bold fonts locally for authoring and accurate visual checks. Word substitutes an available font when Frutiger is absent.
@@ -45,7 +47,7 @@ The three-attempt limit, exceptions, coordinator closure and handover-back arran
 
 ## Safety and borough crisis guidance
 
-The offer form records relevant risks, agreed safety steps and the service safeguarding lead. The coordinator confirms these with the caller. Staff enter personal details in Word and the agreed NHS record, never in the website.
+The offer form records relevant risks, agreed safety steps and the service safeguarding lead. The coordinator confirms these with the caller. Staff enter the NHS number only for a call with the person leaving hospital and save the person's notes in SystmOne. For a carer call, leave the NHS number blank and upload the carer's notes to the Unpaid Carers Dashboard.
 
 `config/crisis-pathways.json` holds sourced borough crisis routes and the actual source-check date. The same data builds the urgent-help page and the local crisis appendix in each customised Word download. Selecting a borough is visible in the staff workspace; generic downloads retain emergency and NHS 111 guidance. Service access rules remain explicit: walk-in alternatives are distinct from A&E-referred Lighthouse support. Check provider notices and current access before use.
 

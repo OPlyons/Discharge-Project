@@ -81,6 +81,20 @@ test('the combined form keeps every original answer control and one shared crisi
  }
  assert.equal(controls.size, expectedCount);
  const text = combined.documentElement.textContent;
+ for (const [tag, label] of [
+  ['offer_record_reference', 'NHS number (leave blank for a carer call)'],
+  ['handover_record_reference', 'NHS number (leave blank for a carer call)'],
+  ['person_record_reference', 'NHS number']
+ ]) {
+  assert.ok(nodes(combined, 't').some(node => node.textContent === label));
+  assert.equal(nodes(controls.get(tag), 'alias')[0].getAttributeNS(namespace, 'val'), label);
+ }
+ assert.doesNotMatch(text, /record reference/i);
+ assert.ok(!controls.has('carer_record_reference'));
+ const carer = xml(readDocxEntry(read('dist/assets/' + forms.call_carer), 'word/document.xml'));
+ assert.doesNotMatch(carer.documentElement.textContent, /NHS number|SystmOne|record reference/i);
+ assert.ok(nodes(carer, 'alias').every(n => !/NHS number|record reference/i.test(n.getAttributeNS(namespace, 'val'))));
+ assert.match(carer.documentElement.textContent, /Upload their notes to the Unpaid Carers Dashboard/);
  assert.equal(text.split('If someone needs urgent help').length - 1, 1);
  assert.equal(text.split('Area: [optional]').length - 1, 1);
  assert.equal(text.split('Team: [optional]').length - 1, 1);

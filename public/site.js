@@ -193,7 +193,6 @@
     byId('staff-role').textContent = p.role;
     byId('pack-destination').textContent = p.destination;
     byId('staff-done').textContent = p.done;
-    download.href = 'assets/' + data.download.name + '.docx';
     download.download = data.download.name + '.docx';
     const switchLink = byId('call-switch');
     switchLink.hidden = !isCall;
@@ -261,7 +260,7 @@
     } catch {
       if (ticket !== generation) return;
       const a = node('a', 'Download the blank form');
-      a.href = 'assets/' + data.download.name + '.docx';
+      a.href = download.getAttribute('href');
       a.download = data.download.name + '.docx';
       status.replaceChildren(
         document.createTextNode('We couldn’t prepare the customised form. Try again or use the blank copy. '),

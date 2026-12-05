@@ -26,9 +26,26 @@ test('staff can read each task and download the same full form', async ({page}) 
     await choice.click();
     await expect(page.getByRole('heading', {level: 1, name: task, exact: true})).toBeVisible();
     await expect(page.locator('#download-main')).toHaveAttribute('download', filename);
+    if (task === 'Call a carer') {
+      await expect(page.locator('#pack-destination')).toHaveText('Upload the carer’s notes to the Unpaid Carers Dashboard.');
+    }
     await page.goBack();
   }
   await expect(page.locator('#blank-task-downloads a[download]:visible')).toHaveCount(1);
+});
+test('staff can download the general storyboard and the separate Harrow poster', async ({page}) => {
+  await page.goto('/#downloads');
+  const leaflets = page.getByRole('region', {name: 'Leaflets to print or share'});
+  for (const [name, filename] of [
+    ['General Easy Read storyboard (PDF, 1 page)', 'About_your_peer_support_call.pdf'],
+    ['Harrow poster and leaflet (PDF, 2 pages)', 'Harrow_Peer_Support_Follow_Up_Poster_and_Leaflet.pdf']
+  ]) {
+    const download = page.waitForEvent('download');
+    await leaflets.getByRole('link', {name, exact: true}).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe(filename);
+    expect(await fs.readFile(await file.path())).toEqual(await fs.readFile('public/assets/' + filename));
+  }
 });
 test('staff can find the Harrow draft without changing the general form', async ({page}) => {
   await page.goto('/#downloads');
@@ -53,7 +70,8 @@ test('staff can find the Harrow draft without changing the general form', async 
   for (const route of ['staff-offer', 'staff-handover', 'staff-call', 'staff-carer']) {
     await page.goto('/#' + route);
     await expect(option).toBeVisible();
-    await expect(option.locator('a[download]')).toHaveAttribute('download', file.suggestedFilename());
+    await expect(option.getByRole('link', {name: 'Download Harrow draft (Word)'})).toHaveAttribute('download', file.suggestedFilename());
+    await expect(option.getByRole('link', {name: 'Harrow poster and leaflet (PDF, 2 pages)'})).toHaveAttribute('href', /^assets\/Harrow_Peer_Support_Follow_Up_Poster_and_Leaflet\.pdf\?v=.+$/);
     await expect(page.locator('#download-main')).toHaveAttribute('download', 'Discharge_and_Transition_Form.docx');
   }
   await page.goto('/#staff-offer');
@@ -97,15 +115,15 @@ test('the full form is available without JavaScript and after a customised downl
  expect(readDocxEntry(await fs.readFile(await harrowFile.path()), 'word/document.xml')).toContain('Pilot decisions still to agree');
  await context.close();
 
- await page.route('**/assets/word-packs.json', route => route.fulfill({status: 503, body: 'Unavailable'}));
+ await page.route('**/assets/word-packs.json*', route => route.fulfill({status: 503, body: 'Unavailable'}));
  await page.goto('/#staff-call');
  await page.locator('#pack-customisation > summary').click();
  await page.locator('#staff-area').selectOption('harrow');
  await page.locator('#download-main').click();
  const fallback = page.getByRole('link', {name: 'Download the blank form', exact: true});
  await expect(fallback).toHaveAttribute('download', 'Discharge_and_Transition_Form.docx');
- await expect(fallback).toHaveAttribute('href', 'assets/Discharge_and_Transition_Form.docx');
- await page.unroute('**/assets/word-packs.json');
+ await expect(fallback).toHaveAttribute('href', await page.locator('#download-main').getAttribute('href'));
+ await page.unroute('**/assets/word-packs.json*');
  const retried = page.waitForEvent('download');
  await page.locator('#download-main').click();
  const retriedFile = await retried;
