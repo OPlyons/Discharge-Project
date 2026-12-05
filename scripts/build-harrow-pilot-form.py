@@ -59,7 +59,7 @@ for run in header.runs:
     run.font.size = Pt(9)
 footer = section.footer.paragraphs[0]
 footer.paragraph_format.tab_stops.add_tab_stop(Inches(WIDTH), WD_ALIGN_PARAGRAPH.RIGHT)
-footer.add_run("Harrow PSFC    Working draft    26 November 2026\tPage ")
+footer.add_run("Harrow PSFC    Working draft    5 December 2026\tPage ")
 for code, suffix in [("PAGE", " of "), ("NUMPAGES", "")]:
     field = OxmlElement("w:fldSimple")
     field.set(qn("w:instr"), code)
@@ -272,17 +272,17 @@ def attempt_log(prefix):
     para("No answer does not confirm safety. Follow the recorded no-answer plan after each attempt. Act on concerns immediately; do not wait for a final attempt.", size=10.5)
 
 
-def outcome(prefix):
+def outcome(prefix, saving_check):
     label("Call outcome and saving")
     checks(prefix + "_outcome", ["Completed", "Partly completed", "No answer"])
     checks(prefix + "_outcome_more", ["Declined", "Rearranged", "Could not continue"])
     answer("Anything unfinished and who will do it by when", prefix + "_unfinished", 32)
-    checks(prefix + "_saved", ["Saved and reopened in the agreed record to check"])
+    checks(prefix + "_saved", [saving_check])
     checks(prefix + "_feedback_shared", ["Only agreed anonymous feedback shared for project learning"])
 
 
 para("Harrow peer support follow up call form", "Title")
-para("Northwick Park Hospital    Working pilot draft    26 November 2026", size=10.5)
+para("Northwick Park Hospital    Working pilot draft    Updated 5 December 2026", size=10.5)
 para("One document follows the offer, handover, call and feedback. Use a separate copy for each person or carer. Complete the relevant call section and only update earlier information when it changes.")
 para("For review. The three-attempt limit and arrangements for closure and handover back to the clinical team still need local agreement before use as an agreed process.", bold=True, size=10.5)
 t = table([1.9, 5.4], 4)
@@ -296,8 +296,8 @@ for row, (owner, task) in zip(t.rows, [
     text_cell(row.cells[1], task)
 gap()
 heading("Section 1  Ward staff offer and prepare")
-fields([("Person or carer record reference", "record_ref"), ("Ward and staff member", "ward_staff"), ("Date completed", "ward_date")], [2.7, 3.1, 1.5])
 question("This copy is for", "record_type", ["Person leaving hospital", "Carer"])
+fields([("NHS number (leave blank for a carer call)", "record_ref"), ("Ward and staff member", "ward_staff"), ("Date completed", "ward_date")], [2.7, 3.1, 1.5])
 para("For a carer, record their own safe contact and support needs. Include only information needed for their call; do not copy the other person’s private care information.", size=10.5)
 label("Offer the choice")
 para("“Would you like a peer support call after leaving hospital? Someone with lived experience can listen, explore support with you and hear your feedback. It is voluntary and non-clinical. Saying no will not affect your usual care.”", size=10.5)
@@ -341,14 +341,14 @@ r.append(text_node)
 link.append(r)
 p._p.append(link)
 label("Ward staff save and send to the coordinator")
-para("Save in the agreed SystmOne record, then email securely to Stuart Angus at stuart.angus2@nhs.net. Send to the coordinator, not directly to the caller.", size=10.5)
-checks("ward_saved", ["Saved to SystmOne", "Sent securely to Stuart", "Receipt confirmed"])
+para("Save the person’s notes in SystmOne. Upload any carer notes to the Unpaid Carers Dashboard. Email the handover securely to the coordinator, Stuart Angus, at stuart.angus2@nhs.net.", size=10.5)
+checks("ward_saved", ["Saved in the correct place", "Sent securely to Stuart", "Receipt confirmed"])
 fields([("Date and time sent and received", "ward_handover_time"), ("Anything still to resolve and who owns it", "ward_outstanding")], [3.1, 4.2], height=24)
 
 heading("Section 2  LX Coordinator checks and arranges", True)
 para("Owner — Stuart Angus or the named covering LX Coordinator. Use Section 1 and record changes only.", size=10.5)
 fields([("Coordinator", "coordinator"), ("Date checked", "coordinator_date")], [4.8, 2.5])
-checks("coordinator_checks_a", ["Section 1 complete enough to proceed", "Relevant S1 information accessible"])
+checks("coordinator_checks_a", ["Section 1 complete enough to proceed", "Access to the person’s record or the carer’s dashboard notes checked"])
 checks("coordinator_checks_b", ["Call periods and 72-hour peer-call aim checked", "Escalation routes clear"])
 answer("Missing information or changes and who will resolve them by when", "coordinator_missing", 38)
 fields([("Allocated Peer Support Caller", "caller_allocated"), ("Agreed first call period", "first_call"), ("Backup caller or contact", "backup_caller")], [2.7, 2.3, 2.3], height=28)
@@ -390,12 +390,12 @@ question("Another peer call requested?", "person_another_call", ["Yes", "No", "N
 answer("If yes, the purpose, calling period and who will arrange it", "person_next_call", 30)
 attempt_log("person")
 answer("Any concern: who accepted the handover, when and what was agreed", "person_concern_handover", 48)
-outcome("person")
+outcome("person", "Saved and reopened in the person’s SystmOne record to check")
 para("Save the completed form in the person’s agreed S1 record. Tell the coordinator if agreed attempts were unsuccessful or an action is outstanding. The coordinator’s proposed closure record is in Section 2.", size=10.5)
 
 heading("Section 4  Peer Support Caller carer call", True)
-para("Owner — the allocated Peer Support Caller. Use a separate copy for a carer who has agreed to their own call. Sections 1 and 2 must contain information relevant to the carer’s call. Focus on their own experience and support needs; protect the other person’s private care information.", size=10.5)
-fields([("Carer’s agreed record reference", "carer_record"), ("Caller", "carer_caller"), ("Call date and time", "carer_call_time")], [3.0, 2.4, 1.9])
+para("Owner — the allocated Peer Support Caller. Use a separate copy for the carer. Keep Sections 1 and 2 specific to their own contact and support needs. Upload the carer’s notes to the Unpaid Carers Dashboard.", size=10.5)
+fields([("Caller", "carer_caller"), ("Call date and time", "carer_call_time")], [4.5, 2.8])
 checks("carer_start", ["Identity checked", "Safe to talk", "Still agrees", "Handover reviewed"])
 para("The carer may skip questions or stop. If the call cannot continue, record the outcome on the next page and follow their agreed plan.", size=10.5)
 label("Ask and listen")
@@ -409,19 +409,19 @@ label("Agree next steps")
 records(["What was agreed", "Who will do it", "By when"], [4.2, 1.8, 1.3], "carer_actions", rows=2, height=30)
 
 heading("Section 4 continued  Caller records the carer call", True)
-para("Owner — the same Peer Support Caller. Use the carer’s agreed record and handover routes. Do not combine the carer’s notes with the person’s call record.", size=10.5)
+para("Owner — the same Peer Support Caller. Keep the carer’s notes separate from the patient’s record. Use the handover route agreed for the carer.", size=10.5)
 question("Another peer call requested?", "carer_another_call", ["Yes", "No", "Not asked"])
 answer("If yes, the purpose, calling period and who will arrange it", "carer_next_call", 32)
 attempt_log("carer")
 answer("Any concern: who accepted the handover, when and what was agreed", "carer_concern_handover", 50)
-outcome("carer")
-para("Save in the carer’s agreed S1 record. Tell the coordinator if agreed attempts were unsuccessful or an action is outstanding. The coordinator checks the appropriate receiving service for the carer; the other person’s clinical team is not automatically the carer’s team.", size=10.5)
+outcome("carer", "Carer notes uploaded to the Unpaid Carers Dashboard and checked")
+para("Tell the coordinator if agreed attempts were unsuccessful or an action is outstanding. The coordinator checks the appropriate receiving service for the carer; the other person’s clinical team is not automatically the carer’s team.", size=10.5)
 para("Only share necessary information through the agreed route. The coordinator records the proposed episode review in Section 2, subject to the pilot agreement.", size=10.5)
 
 doc.core_properties.title = "Harrow peer support follow up call form"
 doc.core_properties.subject = "Working pilot draft with four role owned sections"
 doc.core_properties.author = "CNWL Lived Experience Workforce"
-doc.core_properties.keywords = "Harrow Northwick Park Hospital working draft 26 November 2026"
+doc.core_properties.keywords = "Harrow Northwick Park Hospital working draft 5 December 2026"
 doc.core_properties.comments = "Based on Stuart Angus's working draft dated 26 November 2026. Pilot decisions remain subject to local agreement."
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 doc.save(TARGET)

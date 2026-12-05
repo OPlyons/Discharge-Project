@@ -3,12 +3,12 @@
     "offer": {
       "title": "Offer a call",
       "role": "Ward staff or discharge coordinator",
-      "destination": "Save in the agreed NHS record.",
+      "destination": "Save the person’s notes in SystmOne. Upload any carer notes to the Unpaid Carers Dashboard.",
       "done": "The choice is recorded. If agreed, the coordinator has received the handover.",
       "guide": [
         [
           "Offer",
-          "Explain the optional call and record their choice."
+          "Explain the optional call and record their choice. Enter an NHS number only for the person leaving hospital. Leave it blank for a carer call."
         ],
         [
           "If agreed",
@@ -23,7 +23,7 @@
     "handover": {
       "title": "Arrange the call",
       "role": "Lived Experience Coordinator",
-      "destination": "Continue in the same form and save it in the agreed NHS record.",
+      "destination": "Continue in the same form. Save the person’s notes in SystmOne. Upload any carer notes to the Unpaid Carers Dashboard.",
       "done": "The caller has accepted and has the contact details, record access and help routes.",
       "guide": [
         [
@@ -63,12 +63,12 @@
     "call_carer": {
       "title": "Call a carer",
       "role": "Peer support worker",
-      "destination": "Save the whole form in the carer’s agreed record.",
-      "done": "The form is saved in the carer’s agreed record and any concern has been passed on.",
+      "destination": "Upload the carer’s notes to the Unpaid Carers Dashboard.",
+      "done": "The carer’s notes have been uploaded to the Unpaid Carers Dashboard and any concern has been passed on.",
       "guide": [
         [
           "Start",
-          "Read the carer’s handover. Check identity, a safe time to talk and their agreement."
+          "Use a separate copy for the carer. Leave the NHS number blank. Read their handover and check identity, a safe time to talk and their agreement."
         ],
         [
           "Listen",
@@ -76,7 +76,7 @@
         ],
         [
           "Finish",
-          "Agree what happens next and save once. The authorised reviewer uses the agreed feedback; there is no second form."
+          "Agree what happens next. Upload the notes to the Unpaid Carers Dashboard. The authorised reviewer uses only the feedback the carer agreed to share."
         ]
       ]
     }

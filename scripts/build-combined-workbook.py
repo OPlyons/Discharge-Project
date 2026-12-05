@@ -57,7 +57,8 @@ def build():
     )
     document.add_paragraph(
         "Use a separate copy for each person or carer. Complete the offer and handover sections, "
-        "then the relevant call section. Save the completed form in their agreed record."
+        "then the relevant call section. Use the NHS number only for the person leaving hospital. "
+        "Save that person’s notes in SystmOne. Upload any carer notes to the Unpaid Carers Dashboard."
     )
     document.add_paragraph("Area: [optional]   |   Team: [optional]")
     document.add_paragraph("Sections in this form", "Heading 2")

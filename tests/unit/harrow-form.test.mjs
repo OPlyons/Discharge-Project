@@ -17,6 +17,8 @@ test('the Harrow draft preserves role ownership, confidentiality and unsettled p
     'Section 2  LX Coordinator checks and arranges',
     'Section 3  Peer Support Caller person call',
     'Section 4  Peer Support Caller carer call',
+    'NHS number (leave blank for a carer call)',
+    'Upload the carer’s notes to the Unpaid Carers Dashboard',
     'Use a separate copy for each person or carer',
     'the other person’s clinical team',
     'Record a named acknowledgement and next action before closing',
@@ -32,12 +34,19 @@ test('the Harrow draft preserves role ownership, confidentiality and unsettled p
   assert.match(text, /three-attempt limit.*still need local agreement/);
 
   const controls = nodes(document, 'sdtPr');
+  assert.doesNotMatch(text, /record reference/i);
+  const nhsFields = nodes(document, 'alias').filter(n => /NHS number/i.test(n.getAttributeNS(ns, 'val')));
+  assert.deepEqual(nhsFields.map(n => n.getAttributeNS(ns, 'val')), ['NHS number (leave blank for a carer call)']);
+  const carerSection = text.split('Section 4  Peer Support Caller carer call')[1];
+  assert.doesNotMatch(carerSection, /NHS number|SystmOne|S1 record/i);
+  assert.match(carerSection, /Carer notes uploaded to the Unpaid Carers Dashboard and checked/);
   for (const attr of ['id', 'tag']) {
     const values = controls.map(c => nodes(c, attr)[0]?.getAttributeNS(ns, 'val'));
     assert.ok(values.every(Boolean));
     assert.equal(new Set(values).size, values.length, 'Unique control ' + attr);
   }
   const tags = new Set(nodes(document, 'tag').map(n => n.getAttributeNS(ns, 'val')));
+  assert.ok(!tags.has('harrow_carer_record'));
   for (const tag of ['relevant_risks', 'safety_steps', 'clinical_route', 'safeguarding_route', 'backup_route', 'no_answer_plan', 'clinical_acknowledgement', 'episode_closed_by', 'person_feedback_exclusions', 'carer_feedback_exclusions']) {
     assert.ok(tags.has('harrow_' + tag), tag + ' has an editable answer');
   }
@@ -56,7 +65,7 @@ test('Harrow is an explicit separate download on the guide, local page, area cho
   for (const selector of ['.harrow-download', '#harrow-pilot', '#harrow-form-option', '#plain-downloads']) {
     const link = document.querySelector(`${selector} a[download="${filename}"]`);
     assert.ok(link, selector);
-    assert.equal(link.getAttribute('href'), 'assets/' + filename);
+    assert.ok(link.getAttribute('href').startsWith('assets/' + filename + '?v='));
   }
   assert.ok(document.querySelector('#harrow-form-option').hidden);
   assert.match(document.querySelector('#harrow-pilot').textContent, /still need local agreement/);

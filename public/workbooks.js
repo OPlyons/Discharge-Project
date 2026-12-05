@@ -1,6 +1,7 @@
 // Keep the Word template and borough appendix formats used by the project.
 (() => {
   'use strict';
+  const packUrl = document.currentScript.dataset.packUrl || 'assets/word-packs.json';
   let pack;
   let pending;
   function xmlEscape(s) {
@@ -102,7 +103,7 @@
   async function prepare(key, values) {
     if (!pack) {
       if (!pending)
-        pending = fetch('assets/word-packs.json', { credentials: 'same-origin' })
+        pending = fetch(packUrl, { credentials: 'same-origin' })
           .then((response) => {
             if (!response.ok) throw new Error('Download unavailable');
             return response.json();

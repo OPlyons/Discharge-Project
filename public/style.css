@@ -1289,6 +1289,9 @@ select {
 .harrow-download h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
 .harrow-download p { margin: 0; max-width: 65ch; }
 .harrow-download-actions { display: grid; gap: 0.6rem; justify-items: start; }
+.staff-leaflets { padding-block: 1rem; border-top: 1px solid var(--line); }
+.staff-leaflets h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+.staff-leaflets .bare-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 0; }
 .harrow-intro, .harrow-agreement { max-width: 80ch; }
 .harrow-intro > p, .harrow-agreement p, .harrow-agreement li { line-height: 1.6; }
 .harrow-process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 0.5rem 3rem; margin-block: 1.5rem; }

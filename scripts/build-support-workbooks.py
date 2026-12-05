@@ -15,8 +15,8 @@ def layout():
 def offer():
     g=layout(); p=g['para']; a=g['answer']; c=g['choices']; h=g['heading']
     g['opening']('Offer a peer support call','Ward staff')
-    g['metadata']([('Record reference','record_reference'),('Staff member and date','staff_date')])
     c('Who is the call for?','call_for',('Person leaving hospital','Carer'))
+    g['metadata']([('NHS number (leave blank for a carer call)','record_reference'),('Staff member and date','staff_date')])
     h('1 Offer the choice')
     p('“Would you like a call from a peer support worker after hospital? They can listen and help you explore support. It is your choice. Saying no will not change your usual care.”',size=14,after=7)
     c('Their decision','decision',('Yes','No','More time','Unable to confirm'))
@@ -28,7 +28,6 @@ def offer():
     c('Can we leave a voicemail?','voicemail',('Yes','No'))
     a('If yes what neutral message was agreed?','voicemail_message',42)
     a('Communication needs','communication_needs',45)
-    a('For a carer where is their own record?','carer_record',34)
     p('Give the call leaflet. Explain how to change their mind.\nA carer agrees to their own call, not sharing another person’s private information.',size=13.5,after=6)
     h('3 Share safety information',True)
     c('Are there any risks the coordinator and peer worker should be aware of?','risks_known',('Yes','No known risks','Not yet checked'))
@@ -37,7 +36,7 @@ def offer():
     a('Who is the safeguarding lead for this service?','safeguarding_lead',42)
     p('Name, role and contact. If unknown, ask the service manager before handover.',size=13.5,after=5)
     h('4 Save and pass on')
-    p('Save in the agreed record. Send the agreed names list securely to the Lived Experience Coordinator.',size=13.5,after=5)
+    p('Save the person’s notes in SystmOne. Upload any carer notes to the Unpaid Carers Dashboard. Send the agreed names list securely to the Lived Experience Coordinator.',size=13.5,after=5)
     a('Sent to and when','sent_to_date',30)
     c('Has receipt been confirmed?','receipt',('Yes','Not yet'))
     a('If not yet who will follow up and when?','receipt_followup',28)
@@ -47,7 +46,7 @@ def handover():
     g=layout();p=g['para'];a=g['answer'];h=g['heading']
     g['opening']('Arrange the call','Lived Experience Coordinator')
     p('Use the offer form. There is no need to copy its details again.',size=13.5,after=6)
-    g['metadata']([('Record reference','record_reference'),('Coordinator and date','coordinator_date')])
+    g['metadata']([('NHS number (leave blank for a carer call)','record_reference'),('Coordinator and date','coordinator_date')])
     h('1 Agree the caller')
     g['metadata']([('Caller and agreed call time','caller_and_time'),('Cover name and contact','cover_contact')])
     p('Check the caller can open the offer form and follow its safe contact, communication, risk and safeguarding plans.',size=13.5,after=5)
@@ -59,8 +58,8 @@ def handover():
     a('Backup contact if no response','backup_help',32)
     a('Identity check and no answer plan','identity_and_no_answer',42)
     p('Use the voicemail choice in the offer form.\nNo answer does not confirm safety.',size=13.5,after=6)
-    a('Where should the call form be saved?','record_location',32)
-    p('Use the person’s SystmOne record. For a carer, use their own agreed record.',size=13.5,after=6)
+    a('Where will the caller find the handover?','record_location',32)
+    p('Save the person’s notes in SystmOne. Upload any carer notes to the Unpaid Carers Dashboard.',size=13.5,after=6)
     a('Who reviews the agreed project feedback?','feedback_reviewer',32)
     p('Confirm their secure record access. Feedback stays here; there is no second form.',size=13.5,after=5)
     h('3 Confirm the handover')
@@ -71,14 +70,14 @@ def handover():
     cp=p(after=5)
     g['checkbox'](cp,'safety_reviewed','Risks, safety steps and safeguarding lead checked.')
     a('Anything still needed','outstanding_actions',40)
-    p('Include who will do what and when. Resolve missing checks before the call. Save in the agreed record.',size=13.5,after=0)
+    p('Include who will do what and when. Resolve missing checks before the call.',size=13.5,after=0)
     g['save'](ASSETS/'Arrange_and_Hand_Over_v12.docx','Arrange the call')
 
 def carer():
     g=layout();p=g['para'];a=g['answer'];h=g['heading'];c=g['choices']
     g['opening']('Carer peer support call','Caller')
-    p('Short notes are enough. They can skip questions or stop.',size=13.5,after=6)
-    g['metadata']([('Carer record reference','record_reference'),('Caller and call date','caller_date')])
+    p('Use a separate copy for this carer. Upload their notes to the Unpaid Carers Dashboard. They can skip questions or stop.',size=13.5,after=6)
+    g['metadata']([('Caller and call date','caller_date')])
     h('1 Before you start')
     p('Read the handover. Check identity, safe contact, communication needs and how to get help. Introduce yourself. Explain notes and when you must share a safety concern.',size=13.5,after=7)
     cp=p(after=5)
@@ -111,8 +110,8 @@ def carer():
     p('If no answer or unable to continue, follow the handover plan.\nNo answer does not confirm safety.',size=13.5,after=5)
     a('Anything unfinished or needing another attempt?','unfinished_next_attempt',32)
     p('Include the action, who will do it and when.',size=13,after=5)
-    cp=p(after=7);g['checkbox'](cp,'saved_checked','Form saved and reopened to check.')
-    p('Save the whole form in the carer’s agreed record, not the website. The authorised reviewer uses only agreed, non-identifying feedback. There is no separate feedback form.',size=13.5,after=0)
+    cp=p(after=7);g['checkbox'](cp,'saved_checked','Carer notes uploaded to the Unpaid Carers Dashboard and checked.')
+    p('The authorised reviewer uses only agreed, non-identifying feedback. There is no separate feedback form.',size=13.5,after=0)
     g['save'](ASSETS/'Carer_Call_and_Feedback_v12.docx','Carer peer support call')
 
 if __name__=='__main__':
